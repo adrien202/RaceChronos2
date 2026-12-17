@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RaceChronos2 — Rally Time Trial Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>RaceChronos2 — Rally Time Trial Tracker</h1>
+    <p>Log your rally time trials (special tests) manually. Times are stored locally in your browser (localStorage) — no backend, no shared sessions.</p>
+
+    <section id="entry-form">
+      <h2>Log a time</h2>
+      <form id="timeForm">
+        <label>Game:
+          <select id="gameSelect"></select>
+        </label>
+        <label>Rally:
+          <select id="rallySelect"></select>
+        </label>
+        <label>Stage:
+          <select id="stageSelect"></select>
+        </label>
+        <label>Time:
+          <input id="timeInput" type="text" placeholder="e.g. 1:42.35 or 102.35" required>
+        </label>
+        <button type="submit">Save time</button>
+      </form>
+      <p id="formError" class="error"></p>
+    </section>
+
+    <section id="entries">
+      <h2>Recorded times</h2>
+      <table>
+        <thead>
+          <tr><th>Game</th><th>Rally</th><th>Stage</th><th>Time</th><th>Date</th><th>Actions</th></tr>
+        </thead>
+        <tbody id="entriesBody"></tbody>
+      </table>
+      <p id="entriesEmpty" class="empty"></p>
+    </section>
+  </main>
+
+  <script src="tracks.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
