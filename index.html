@@ -1,47 +1,77 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>RaceChronos2 — Rally Time Trial Tracker</title>
+  <title>RaceChronos2 — Suivi d'essais rallye</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <main>
-    <h1>RaceChronos2 — Rally Time Trial Tracker</h1>
-    <p>Log your rally time trials (special tests) manually. Times are stored locally in your browser (localStorage) — no backend, no shared sessions.</p>
+    <header class="hero">
+      <h1>RaceChronos2 — Suivi d'essais rallye</h1>
+      <p>Enregistrez vos essais chronométrés (spéciales) de rallye pour plusieurs joueurs. Les temps sont stockés localement dans votre navigateur. Le total de chaque joueur est la somme de tous ses temps enregistrés.</p>
+    </header>
 
-    <section id="entry-form">
-      <h2>Log a time</h2>
+    <section id="add-player">
+      <h2>Ajouter un joueur</h2>
+      <form id="addPlayerForm">
+        <label>Nom du joueur :
+          <input id="playerNameInput" type="text" required>
+        </label>
+        <button type="submit">Ajouter</button>
+      </form>
+    </section>
+
+    <section id="time-form">
+      <h2>Enregistrer un temps</h2>
       <form id="timeForm">
-        <label>Game:
+        <label>Joueur :
+          <select id="playerSelect"></select>
+        </label>
+        <label>Jeu :
           <select id="gameSelect"></select>
         </label>
-        <label>Rally:
+        <label>Rallye :
           <select id="rallySelect"></select>
         </label>
-        <label>Stage:
+        <label>Étape :
           <select id="stageSelect"></select>
         </label>
-        <label>Time:
-          <input id="timeInput" type="text" placeholder="e.g. 1:42.35 or 102.35" required>
+        <label>Minutes :
+          <input id="minInput" type="text" inputmode="digits" placeholder="ex. 1">
         </label>
-        <button type="submit">Save time</button>
+        <label>Secondes :
+          <input id="secInput" type="text" inputmode="digits" placeholder="0-59">
+        </label>
+        <label>Millisecondes :
+          <input id="msInput" type="text" inputmode="digits" placeholder="ms, optionnel">
+        </label>
+        <button type="submit">Enregistrer le temps</button>
       </form>
       <p id="formError" class="error"></p>
     </section>
 
-    <section id="entries">
-      <h2>Recorded times</h2>
-      <table>
-        <thead>
-          <tr><th>Game</th><th>Rally</th><th>Stage</th><th>Time</th><th>Date</th><th>Actions</th></tr>
-        </thead>
-        <tbody id="entriesBody"></tbody>
-      </table>
-      <p id="entriesEmpty" class="empty"></p>
+    <section id="players">
+      <h2>Joueurs et totaux</h2>
+      <div id="playersBody"></div>
+      <p id="playersEmpty" class="empty"></p>
+    </section>
+
+    <section id="leaderboard">
+      <h2>Classement</h2>
+      <p id="leaderboardNote">Classés par nombre de spéciales enregistrées — le leader tient le siège du leader.</p>
+      <div id="leaderboardBody"></div>
+      <p id="leaderboardEmpty" class="empty"></p>
     </section>
   </main>
+
+  <footer class="credits">
+    Photos :
+    <a href="https://commons.wikimedia.org/wiki/File:Rally_Finland_2010_-_EK_1_-_Petter_Solberg.jpg">« Rally Finland 2010 » par kallerna (CC BY-SA 3.0)</a> ·
+    <a href="https://commons.wikimedia.org/wiki/File:Rally_Finland_2010_-_shakedown_-_Jari-Matti_Latvala_2.jpg">« shakedown » par kallerna (CC BY-SA 3.0)</a> ·
+    <a href="https://commons.wikimedia.org/wiki/File:WRC_Arctic_Rally_Finland_2021_-_Albert_von_Thurn_und_Taxis.jpg">« Arctic Rally Finland 2021 » par EKSRX (CC BY 2.0)</a> — via Wikimedia Commons
+  </footer>
 
   <script src="tracks.js"></script>
   <script src="app.js"></script>

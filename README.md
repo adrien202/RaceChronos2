@@ -1,39 +1,49 @@
 # RaceChronos2
 
-A lightweight, no-build web app to log rally **time trials** (special tests) manually, with built-in track/stage lists for **WRC 10** and **EA Sports WRC**.
+Application web légère, **mobile-first**, sans build, pour enregistrer les **essais chronométrés** (spéciales) de rallye de **plusieurs joueurs**, avec une liste intégrée de rallyes/étapes pour **WRC 10** et **EA Sports WRC**. Les temps de chaque joueur sont **sommés** en un total. Interface en **français**.
 
-## Features
+## Fonctionnalités
 
-- Manual time entry — plain seconds (`102.35`) or `M:SS.MS` (`1:42.35`)
-- Built-in stage catalogue:
-  - **WRC 10**: 17 rallies (Monte Carlo, Sweden, Croatia, Portugal, Sardinia, Kenya, Estonia, Chile, Wales, Finland, Catalunya, Japan, Acropolis, Mexico, Deutschland, New Zealand, Ypres) — 142 stages total per wrcsetups.com
-  - **EA Sports WRC**: 19 rallies incl. DLC/packs (17 base + Poland, Latvia, Central Europe) — 200+ stages
-- Times stored locally in the browser (`localStorage`) — **no backend, no shared sessions** (per user decision)
-- Edit / delete entries
+- Layout **mobile-first** — champs empilés, pleine largeur, boutons larges adaptés au tactile
+- **Plusieurs joueurs** — ajout, saisie de temps par joueur, suppression
+- **Totaux par joueur** — somme de tous les temps enregistrés, affichée sur chaque carte
+- **Classement** — joueurs classés par nombre de spéciales enregistrées ; le leader (le plus de spéciales, « siège du leader ») obtient une coupe dorée 🏆 et une ligne surlignée en or ; égalité départagée par le total le plus bas
+- Saisie du temps via trois champs chiffres (minutes / secondes / ms) — Entrée passe au champ suivant, Entrée sur le dernier enregistre (échelle des ms selon le nombre de chiffres : `5`=0,5, `35`=0,35, `350`=0,350) ; la fenêtre d'édition accepte toujours le texte libre (`1:42.35`, `102.35`, `14235`)
+- **Thème rallye sombre** — bannière hero + photos en fond des sections joueurs/classement (photographie rallye WRC), bande de ligne départ drapeau échiquier, boutons d'accent rouge, ligne du leader en or
+- Temps affichés avec **précision milliseconde sur 3 chiffres** (`1:07.005`, `1:42.350`) — totaux sommés en ms entiers, jamais arrondis
+- Catalogue d'étapes intégré :
+  - **WRC 10** : 17 rallyes — 142 étapes au total (selon wrcsetups.com)
+  - **EA Sports WRC** : 19 rallyes incl. DLC/packs — 200+ étapes
+- Temps stockés localement dans le navigateur (`localStorage`) — **aucun backend, aucune session partagée**
+- Modifier / supprimer des temps ; supprimer des joueurs
 
-## Usage
+## Utilisation
 
-Open `index.html` in any browser. Pick Game → Rally → Stage, type the time, hit **Save**. Entries appear in the table; use **Edit** / **Delete** to adjust.
+Ouvrir `index.html` dans n'importe quel navigateur (mobile ou bureau). Ajouter des joueurs, puis enregistrer un temps par joueur via Jeu → Rallye → Étape. Chaque carte joueur affiche son **total** (somme de tous les temps) plus les temps individuels avec Modifier/Supprimer.
 
-## Files
+## Fichiers
 
-- `index.html` — UI
-- `app.js` — logic (selectors, time parsing, localStorage, render)
-- `tracks.js` — stage data for WRC 10 + EA Sports WRC
-- `style.css` — styling
-- `README.md` — this file
+- `index.html` — interface (joueurs, formulaire de temps, cartes joueurs)
+- `app.js` — logique (joueurs, sélecteurs, parsing des temps, localStorage, totaux, rendu)
+- `tracks.js` — données d'étapes WRC 10 + EA Sports WRC
+- `style.css` — style mobile-first + media query bureau
+- `images/` — photos de rallye utilisées en fonds hero/sections (voir crédits)
+- `README.md` — ce fichier
 
-## Deployment (GitHub Pages)
+## Déploiement (GitHub Pages)
 
-Static site — deploy on GitHub Pages:
+Site statique — déployer sur GitHub Pages :
 
-1. Create a public repo `RaceChronos2` under your GitHub account (`adrien202`).
-2. Push this repo to the `master` branch.
-3. Enable GitHub Pages (repo Settings → Pages → source: `master`).
-4. Live at `https://adrien202.github.io/RaceChronos2/`.
+1. Repo public `RaceChronos2` sous le compte GitHub (`adrien202`).
+2. Pousser la branche `master`.
+3. Activer GitHub Pages (Settings → Pages → source : `master`).
+4. Live sur `https://adrien202.github.io/RaceChronos2/`.
 
-> Note: the `gh` CLI is not installed on this machine; repo creation/push uses the `git` + `curl` REST fallback (see `~/.hermes/skills/software-development/github/references/repo-management.md`). Auth token lives in `~/.hermes/.env` (`GITHUB_TOKEN`) — do not echo it.
+## Sources des données
 
-## Data sources
+Listes d'étapes compilées depuis : wrcsetups.com (WRC 10), gamepur.com, ea.com (hub EA Sports WRC), charlieintel.com, traxion.gg.
 
-Stage lists compiled from: wrcsetups.com (WRC 10), gamepur.com, ea.com (EA Sports WRC hub), charlieintel.com, traxion.gg. Spellings corrected where sources had typos.
+Photos depuis Wikimedia Commons (licence libre, créditées en pied de page dans l'app) :
+- « Rally Finland 2010 – EK 1 – Petter Solberg » par kallerna, CC BY-SA 3.0 (fond hero)
+- « Rally Finland 2010 – shakedown – Jari-Matti Latvala 2 » par kallerna, CC BY-SA 3.0 (section joueurs)
+- « WRC Arctic Rally Finland 2021 – Albert von Thurn und Taxis » par EKSRX, CC BY 2.0 (section classement)

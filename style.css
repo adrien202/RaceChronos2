@@ -1,73 +1,259 @@
-body {
-  font-family: system-ui, -apple-system, sans-serif;
-  max-width: 900px;
-  margin: 0 auto;
-  padding: 24px;
-  line-height: 1.5;
+/* RaceChronos2 — dark rally theme, mobile-first */
+:root {
+  --bg: #242c38;
+  --panel: rgba(38, 46, 58, 0.86);
+  --ink: #f0f3f8;
+  --muted: #b9c2ce;
+  --accent: #e07a5f;
+  --accent-deep: #b85a44;
+  --gold: #e8c25a;
+  --line: rgba(255, 255, 255, 0.12);
 }
 
-h1 {
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  padding: 12px;
+  line-height: 1.5;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+/* checkered start-line strip at the very top */
+main::before {
+  content: '';
+  display: block;
+  height: 10px;
+  margin: 0 0 14px;
+  border-radius: 4px;
+  background: repeating-conic-gradient(#15181c 0 25%, #dfe3e8 0 50%) 0 0 16px 16px;
+}
+
+/* Hero banner: rally photo under a heavy dark scrim */
+.hero {
+  padding: 20px 18px 14px;
+  border-radius: 14px;
+  min-height: 150px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background:
+    linear-gradient(180deg, rgba(26, 32, 42, 0.66), rgba(26, 32, 42, 0.82)),
+    url(images/rally-hero.jpg) center 42% / cover;
+  background-size: cover;
+}
+.hero h1 {
   text-align: center;
-  margin-bottom: 8px;
+  margin: 0 0 6px;
+  font-size: 1.4em;
+  letter-spacing: 0.5px;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+}
+.hero p {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.9em;
+  margin: 0 0 12px;
 }
 
 p { margin: 8px 0; }
 
 section {
-  margin: 24px 0;
-  padding: 16px;
-  border: 1px solid #e0e0e0;
-  border-radius: 8px;
-  background: #fafafa;
+  margin: 16px 0;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
 }
 
-h2 { margin-top: 0; }
+/* Photo scrims behind the two showcase sections */
+section#players {
+  background:
+    linear-gradient(rgba(30, 37, 47, 0.9), rgba(30, 37, 47, 0.92)),
+    url(images/rally-players.jpg) center / cover;
+  background-size: cover;
+}
+section#leaderboard {
+  background:
+    linear-gradient(rgba(30, 37, 47, 0.89), rgba(30, 37, 47, 0.91)),
+    url(images/arctic-leader.jpg) center 55% / cover;
+  background-size: cover;
+}
+
+h2 {
+  margin-top: 0;
+  font-size: 1.05em;
+  letter-spacing: 0.4px;
+  border-bottom: 2px solid rgba(255, 77, 61, 0.55);
+  padding-bottom: 6px;
+}
 
 form label {
   display: block;
-  margin: 10px 0;
+  margin: 12px 0;
   font-weight: 600;
 }
 
 select, input {
   width: 100%;
   margin-top: 4px;
-  padding: 6px;
-  border: 1px solid #ccc;
-  border-radius: 4px;
+  padding: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 8px;
+  font-size: 1em;
+  background: #303a49;
+  color: var(--ink);
 }
+
+/* Add-player + time forms: compact rows — controls sized to their content */
+#addPlayerForm, #timeForm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+#addPlayerForm label, #timeForm label {
+  display: inline;
+  width: auto;
+  margin-top: 0;
+}
+select {
+  flex: none;
+  width: auto; /* intrinsic: sizes to its longest option, not the full screen */
+}
+#playerNameInput {
+  flex: none;
+  width: 14ch;
+  margin-top: 0;
+}
+#minInput, #secInput {
+  flex: none;
+  width: 6ch;
+  margin-top: 0;
+}
+#msInput {
+  flex: none;
+  width: 9ch;
+  margin-top: 0;
+}
+input:focus { border: 2px solid var(--accent); }
 
 button {
-  margin-top: 10px;
-  padding: 8px 16px;
+  width: auto;
+  margin-top: 12px;
+  padding: 12px 16px;
   border: none;
-  border-radius: 4px;
-  background: #2c7be5;
+  border-radius: 8px;
+  background: linear-gradient(180deg, var(--accent), var(--accent-deep));
   color: #fff;
+  font-size: 1em;
+  font-weight: 700;
+  letter-spacing: 0.3px;
   cursor: pointer;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.45);
+}
+button:hover {
+  background: linear-gradient(180deg, #e8967a, var(--accent));
+  transform: translateY(-1px);
 }
 
-button:hover { background: #1a5fb4; }
+.player-card {
+  background: rgba(36, 44, 56, 0.93);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin: 10px 0;
+}
+.player-card h3 { margin: 0 0 4px; }
 
-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin-top: 8px;
+.player-total {
+  font-size: 1.2em;
+  font-weight: 700;
+  margin: 4px 0 8px;
+  color: var(--gold);
 }
 
-th, td {
-  padding: 8px;
-  border-bottom: 1px solid #ddd;
-  text-align: left;
+.entry-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 6px 0;
+  padding: 6px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
-
-th { background: #f0f0f0; }
-
-.error { color: #d32f2f; }
-.empty { color: #888; }
-
-td button {
-  margin-right: 6px;
-  padding: 4px 10px;
+.entry-row span { flex: 1; white-space: nowrap; }
+.entry-row button {
+  padding: 6px 12px;
   font-size: 0.9em;
+  margin-right: 6px;
+  width: auto;
+}
+
+.error { color: #ff8a75; }
+.empty { color: var(--muted); }
+
+/* Leaderboard */
+#leaderboardNote { color: var(--muted); font-size: 0.9em; margin: 0; }
+
+#playersBody, #leaderboardBody, #leaderboardNote {
+  text-shadow: 0 1px 2px rgba(8, 11, 16, 0.85);
+}
+
+.leaderboard-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 10px;
+  margin: 8px 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgba(36, 44, 56, 0.9);
+}
+.leader-row {
+  background: linear-gradient(90deg, rgba(232, 194, 90, 0.22), rgba(232, 194, 90, 0.08));
+  border: 1px solid rgba(232, 194, 90, 0.75);
+  box-shadow: 0 0 8px rgba(232, 194, 90, 0.35);
+  font-weight: 700;
+}
+.leader-row .total { color: #cfd6de; }
+
+.leaderboard-row .rank { flex: none; margin-right: 4px; }
+.leaderboard-row .count { flex: none; font-weight: 600; }
+.leaderboard-row .total { flex: none; color: var(--muted); font-size: 0.9em; }
+
+.leader-row .cup {
+  flex: none;
+  font-size: 1.3em;
+  margin-left: 6px;
+  filter: drop-shadow(0 1px 3px rgba(232, 194, 90, 0.8));
+}
+.leader-row .hotseat {
+  flex: none;
+  font-size: 0.75em;
+  font-style: italic;
+  color: #ffd98a;
+  margin-left: 6px;
+}
+
+.credits {
+  margin: 20px 0 0;
+  padding: 10px 14px;
+  border-top: 1px solid var(--line);
+  color: #aeb8c2;
+  font-size: 0.85em;
+}
+.credits a { color: #8fb7e8; text-decoration: none; }
+
+/* Larger screens */
+@media (min-width: 700px) {
+  body {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .hero {
+    min-height: 210px;
+    padding: 26px 24px 18px;
+  }
+  .hero h1 { font-size: 1.7em; }
 }
