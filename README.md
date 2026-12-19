@@ -34,10 +34,7 @@ Ouvrir `index.html` dans n'importe quel navigateur (mobile ou bureau). Ajouter d
 
 Site statique — déployer sur GitHub Pages :
 
-1. Repo public `RaceChronos2` sous le compte GitHub (`adrien202`).
-2. Pousser la branche `master`.
-3. Activer GitHub Pages (Settings → Pages → source : `master`).
-4. Live sur `https://adrien202.github.io/RaceChronos2/`.
+ Live sur `https://adrien202.github.io/RaceChronos2/`.
 
 ## Sources des données
 
