@@ -136,6 +136,8 @@
     const minRaw = minInput.value.trim();
     const secRaw = secInput.value.trim();
     const msRaw = msInput.value.trim();
+    // type=number: browsers blank .value on invalid content (e.g. "1e2") — catch that explicitly
+    const badInput = [minInput, secInput, msInput].some(el => el.validity && el.validity.badInput);
     const minOk = /^(\d{1,2})?$/.test(minRaw);
     const secOk = /^(\d{1,2})?$/.test(secRaw);
     const msOk = /^(\d{1,3})?$/.test(msRaw);
@@ -144,7 +146,7 @@
     // 1 digit -> tenths, 2 -> hundredths, 3 -> thousandths; empty -> 0
     const frac = msRaw === '' ? 0 : parseFloat('0.' + msRaw);
     const seconds = min * 60 + sec + frac;
-    if (!minOk || !secOk || !msOk || sec > 59 || min > 99 || !(seconds > 0)) {
+    if (badInput || !minOk || !secOk || !msOk || sec > 59 || min > 99 || !(seconds > 0)) {
       formError.textContent = 'Chiffres uniquement : minutes 0-99, secondes 0-59, ms optionnel (35 = 0,35 ; 350 = 0,350).';
       return false;
     }

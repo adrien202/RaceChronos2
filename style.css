@@ -136,6 +136,17 @@ select {
   width: 9ch;
   margin-top: 0;
 }
+/* number inputs: hide desktop spinners, keep the clean text-field look */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
 input:focus { border: 2px solid var(--accent); }
 
 button {

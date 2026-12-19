@@ -39,13 +39,13 @@
           <select id="stageSelect"></select>
         </label>
         <label>Minutes :
-          <input id="minInput" type="text" inputmode="digits" placeholder="ex. 1">
+          <input id="minInput" type="number" inputmode="numeric" pattern="[0-9]*" min="0" step="1" placeholder="ex. 1">
         </label>
         <label>Secondes :
-          <input id="secInput" type="text" inputmode="digits" placeholder="0-59">
+          <input id="secInput" type="number" inputmode="numeric" pattern="[0-9]*" min="0" step="1" placeholder="0-59">
         </label>
         <label>Millisecondes :
-          <input id="msInput" type="text" inputmode="digits" placeholder="ms, optionnel">
+          <input id="msInput" type="number" inputmode="numeric" pattern="[0-9]*" min="0" step="1" placeholder="ms, optionnel">
         </label>
         <button type="submit">Enregistrer le temps</button>
       </form>
