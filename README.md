@@ -1,6 +1,6 @@
 # RaceChronos2
 
-Application web légère, **mobile-first**, sans build, pour enregistrer les **essais chronométrés** (spéciales) de rallye de **plusieurs joueurs**, avec une liste intégrée de rallyes/étapes pour **WRC 10** et **EA Sports WRC**. Les temps de chaque joueur sont **sommés** en un total. Interface en **français**.
+Application web légère, **mobile-first**, sans build, pour enregistrer les **essais chronométrés** (spéciales) de rallye de **plusieurs joueurs**, avec une liste intégrée de rallyes/étapes pour **WRC 10**, **EA Sports WRC** et **Assetto Corsa Rally**. Les temps de chaque joueur sont **sommés** en un total. Interface en **français**.
 
 ## Fonctionnalités
 
@@ -13,7 +13,8 @@ Application web légère, **mobile-first**, sans build, pour enregistrer les **e
 - Temps affichés avec **précision milliseconde sur 3 chiffres** (`1:07.005`, `1:42.350`) — totaux sommés en ms entiers, jamais arrondis
 - Catalogue d'étapes intégré :
   - **WRC 10** : 17 rallyes — 142 étapes au total (selon wrcsetups.com)
-  - **EA Sports WRC** : 19 rallyes incl. DLC/packs — 200+ étapes
+  - **EA Sports WRC** : 20 rallyes incl. DLC/packs — 260+ étapes
+  - **Assetto Corsa Rally** : 6 localisations (early access v0.7) — Alsace, Pays de Galles, circuit de glace de Livigno, Monte Carlo, Grèce, Suède : 10 spéciales et 58 variantes de tracés + 2 variantes du circuit de glace
 - Temps stockés localement dans le navigateur (`localStorage`) — **aucun backend, aucune session partagée**
 - Modifier / supprimer des temps ; supprimer des joueurs
 
@@ -25,7 +26,7 @@ Ouvrir `index.html` dans n'importe quel navigateur (mobile ou bureau). Ajouter d
 
 - `index.html` — interface (joueurs, formulaire de temps, cartes joueurs)
 - `app.js` — logique (joueurs, sélecteurs, parsing des temps, localStorage, totaux, rendu)
-- `tracks.js` — données d'étapes WRC 10 + EA Sports WRC
+- `tracks.js` — données d'étapes WRC 10 + EA Sports WRC + Assetto Corsa Rally
 - `style.css` — style mobile-first + media query bureau
 - `images/` — photos de rallye utilisées en fonds hero/sections (voir crédits)
 - `README.md` — ce fichier
@@ -39,6 +40,8 @@ Site statique — déployer sur GitHub Pages :
 ## Sources des données
 
 Listes d'étapes compilées depuis : wrcsetups.com (WRC 10), gamepur.com, ea.com (hub EA Sports WRC), charlieintel.com, traxion.gg.
+
+Assetto Corsa Rally (early access v0.7) : listes de tracés relevées dans les menus du jeu — catalogue ACR Daily (github.com/khanhonthetrack/acr-daily), traxion.gg, racinggames.gg ; annonces officielles 505 Games / Steam.
 
 Photos depuis Wikimedia Commons (licence libre, créditées en pied de page dans l'app) :
 - « Rally Finland 2010 – EK 1 – Petter Solberg » par kallerna, CC BY-SA 3.0 (fond hero)

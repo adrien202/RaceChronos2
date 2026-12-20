@@ -1,6 +1,9 @@
-// RaceChronos2 — track/stage data for WRC 10 and EA Sports WRC.
-// Sources: wrcsetups.com (WRC 10), gamepur.com, ea.com, charlieintel.com, traxion.gg.
+// RaceChronos2 — track/stage data for WRC 10, EA Sports WRC and Assetto Corsa Rally.
+// Sources: wrcsetups.com (WRC 10), gamepur.com, ea.com, charlieintel.com, traxion.gg,
+// ACR Daily menu catalog (github.com/khanhonthetrack/acr-daily), 505 Games / Steam (Assetto Corsa Rally v0.7).
 // Stage lists per rally; shakedowns and anniversary/DLC stages included for completeness.
+// Assetto Corsa Rally: Early Access v0.7 (Nov 2026) — 5 rallies + Livigno ice circuit,
+// 10 special stages, 58 rally layout variants + 2 ice-circuit variants.
 
 const TRACKS = {
   "WRC 10": {
@@ -490,6 +493,80 @@ const TRACKS = {
       "Rusava",
       "Osíčko",
       "Botarell"
+    ]
+  },
+  "Assetto Corsa Rally": {
+    "Rally Alsace": [
+      "Vallée de Munster – Descente",
+      "Vallée de Munster – Montée",
+      "Forêt de Munster",
+      "Luttenbach près Munster",
+      "Col du petit Ballon",
+      "Sommet de Munster",
+      "Steigenbach",
+      "Forêt de Saverne",
+      "Obersteigen",
+      "La traversée de La Mossig"
+    ],
+    "Rally Wales": [
+      "Hafren North – Cwmbiga – Afon Biga",
+      "Hafren North – Afon Biga – Cwmbiga",
+      "Hafren North – Cwmbiga – Fedw Fain",
+      "Hafren North – Fedw Fain – Cwmbiga",
+      "Hafren North – Banc Gwyn – Afon Biga",
+      "Hafren North – Afon Biga – Banc Gwyn",
+      "Hafren South – Afon Bidno – Severn",
+      "Hafren South – Severn – Afon Bidno"
+    ],
+    "Livigno (circuit glace)": [
+      "Ghiacciodromo Livigno",
+      "Ghiacciodromo Livigno (reverse)"
+    ],
+    "Rally Monte Carlo": [
+      "Col de Turini – La Bollène-Vésubie – Peïra Cava",
+      "Col de Turini – Peïra Cava – La Bollène-Vésubie",
+      "Col de Turini – La Bollène-Vésubie – Turini",
+      "Col de Turini – Turini – La Bollène-Vésubie",
+      "Col de Turini – Turini – Peïra Cava",
+      "Col de Turini – Peïra Cava – Turini",
+      "Col de Turini – Pra d'Alart",
+      "Col de Turini – Sommet de Turini",
+      "Sisteron – St. Geniez",
+      "St. Geniez – Sisteron",
+      "Sisteron – Mézier",
+      "Mézier – Sisteron",
+      "Mézier – St. Geniez",
+      "St. Geniez – Mézier"
+    ],
+    "Rally Greece": [
+      "Elatia – Zeli",
+      "Zeli – Elatia",
+      "Elatia",
+      "Elatia Reverse",
+      "Zeli",
+      "Zeli Reverse",
+      "Loutraki – Aghii Theodori",
+      "Aghii Theodori – Loutraki",
+      "New Loutraki",
+      "New Loutraki Reverse",
+      "Aghii Theodori",
+      "Aghii Theodori Reverse"
+    ],
+    "Rally Sweden": [
+      "Vargåsen – Vargåsvägen",
+      "Vargåsen – Ransbysätter",
+      "Vargåsen – Vargåsvägen East",
+      "Vargåsen – Ransbysätter East",
+      "Vargåsen – Vargåsvägen West",
+      "Vargåsen – Ransbysätter West",
+      "Vargåsen – Vargåsvägen South",
+      "Vargåsen – Ransbysätter South",
+      "Fredriksberg – Yxtjärnshöjden",
+      "Fredriksberg – Gravendal",
+      "Fredriksberg – Yxtjärnshöjden West",
+      "Fredriksberg – Gravendal West",
+      "Fredriksberg – Yxtjärnshöjden East",
+      "Fredriksberg – Gravendal East"
     ]
   }
 };
